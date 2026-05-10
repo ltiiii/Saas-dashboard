@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OrbitDesk is a polished task and client dashboard built as a portfolio-ready frontend demo."
+    />
+    <title>OrbitDesk | Client Flow Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="grid-overlay"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#hero" aria-label="OrbitDesk home">
+          <span class="brand-mark">O</span>
+          <span class="brand-copy">
+            <strong>OrbitDesk</strong>
+            <small>Client Flow Dashboard</small>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a href="#workspace">Workspace</a>
+          <a href="#pipeline">Pipeline</a>
+          <a href="#activity">Activity</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="button button-ghost" id="resetDemoButton" type="button">
+            Reset demo
+          </button>
+          <button class="button button-primary" id="openModalButton" type="button">
+            Add task
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero reveal" id="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Product-style portfolio project</p>
+            <h1>Make client work feel sharp, fast, and beautifully organized.</h1>
+            <p class="hero-text">
+              OrbitDesk is a frontend demo for managing leads, tasks, and delivery
+              rhythm in one responsive workspace. It is built to feel like a premium
+              SaaS product while staying easy to deploy on GitHub Pages.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#workspace">Open workspace</a>
+              <a class="button button-ghost" href="#about">Why this project works</a>
+            </div>
+            <ul class="hero-points">
+              <li>Animated dashboard with layered motion</li>
+              <li>Interactive Kanban flow with local persistence</li>
+              <li>Portfolio-ready presentation for recruiters</li>
+            </ul>
+          </div>
+
+          <div class="hero-panel">
+            <div class="glass-card summary-card pulse">
+              <div class="summary-head">
+                <p>Delivery velocity</p>
+                <span>this week</span>
+              </div>
+              <div class="summary-value" id="velocityValue">84%</div>
+              <div class="meter">
+                <span id="velocityBar"></span>
+              </div>
+              <div class="summary-grid">
+                <div>
+                  <strong id="activeClientsValue">6</strong>
+                  <span>Active clients</span>
+                </div>
+                <div>
+                  <strong id="completionValue">12</strong>
+                  <span>Tasks closed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-card glass-card">
+              <p class="tiny-label">Today focus</p>
+              <h3 id="focusTaskTitle">Launch handoff board</h3>
+              <p id="focusTaskMeta">Due today | High priority | Stellar Labs</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats reveal" id="about">
+          <article class="stat-card glass-card">
+            <p>Clean visual system</p>
+            <strong>Purposeful typography, layered backgrounds, and motion-rich UI.</strong>
+          </article>
+          <article class="stat-card glass-card">
+            <p>Real interactions</p>
+            <strong>Tasks move through stages, filters work, and data stays after refresh.</strong>
+          </article>
+          <article class="stat-card glass-card">
+            <p>Interview-friendly scope</p>
+            <strong>Medium-sized project that looks ambitious but is easy to explain.</strong>
+          </article>
+        </section>
+
+        <section class="workspace reveal" id="workspace">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Workspace</p>
+              <h2>Operations overview</h2>
+            </div>
+            <div class="filters">
+              <label class="filter">
+                <span>Search</span>
+                <input id="searchInput" type="search" placeholder="Find task or client" />
+              </label>
+              <label class="filter">
+                <span>Status</span>
+                <select id="statusFilter">
+                  <option value="all">All statuses</option>
+                  <option value="new">New</option>
+                  <option value="progress">In progress</option>
+                  <option value="review">Review</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label class="filter">
+                <span>Priority</span>
+                <select id="priorityFilter">
+                  <option value="all">All priorities</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="glass-card metric-card">
+              <p>Open tasks</p>
+              <strong id="openTasksCount">0</strong>
+              <span>Across all workstreams</span>
+            </article>
+            <article class="glass-card metric-card">
+              <p>On-time score</p>
+              <strong id="onTimeScore">0%</strong>
+              <span>Healthy delivery cadence</span>
+            </article>
+            <article class="glass-card metric-card">
+              <p>Revenue potential</p>
+              <strong id="revenueValue">$0k</strong>
+              <span>Estimated active pipeline</span>
+            </article>
+            <article class="glass-card metric-card">
+              <p>Next milestone</p>
+              <strong id="nextMilestoneValue">-</strong>
+              <span>Closest deadline in motion</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="board-layout reveal" id="pipeline">
+          <div class="board-panel glass-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Pipeline</p>
+                <h2>Task board</h2>
+              </div>
+              <button class="button button-ghost" id="quickAddBoardButton" type="button">
+                Quick add
+              </button>
+            </div>
+            <div class="board" id="boardColumns"></div>
+          </div>
+
+          <aside class="sidebar">
+            <section class="glass-card clients-panel">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Clients</p>
+                  <h2>Active accounts</h2>
+                </div>
+              </div>
+              <div class="clients-list" id="clientsList"></div>
+            </section>
+
+            <section class="glass-card activity-panel reveal" id="activity">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Pulse</p>
+                  <h2>Recent activity</h2>
+                </div>
+              </div>
+              <div class="activity-list" id="activityList"></div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop is-hidden" id="taskModalBackdrop">
+      <section class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">New item</p>
+            <h2>Create task</h2>
+          </div>
+          <button class="icon-button" id="closeModalButton" type="button" aria-label="Close modal">
+            X
+          </button>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <label>
+            <span>Task title</span>
+            <input id="taskTitleInput" name="title" type="text" placeholder="Prepare launch summary" required />
+          </label>
+
+          <div class="form-row">
+            <label>
+              <span>Client</span>
+              <input id="taskClientInput" name="client" type="text" placeholder="Northstar Studio" required />
+            </label>
+            <label>
+              <span>Due date</span>
+              <input id="taskDueDateInput" name="dueDate" type="date" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span>Priority</span>
+              <select id="taskPriorityInput" name="priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label>
+              <span>Value</span>
+              <input id="taskValueInput" name="value" type="number" min="1" step="1" placeholder="12" required />
+            </label>
+          </div>
+
+          <label>
+            <span>Notes</span>
+            <textarea id="taskNotesInput" name="notes" rows="4" placeholder="Short context, blockers, or delivery notes"></textarea>
+          </label>
+
+          <div class="modal-actions">
+            <button class="button button-ghost" id="cancelModalButton" type="button">
+              Cancel
+            </button>
+            <button class="button button-primary" type="submit">
+              Save task
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
